@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PSD Description Scanner - Missing Description Drop Tool</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        .header p {
+            margin: 10px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        .content {
+            padding: 40px;
+        }
+        .section {
+            margin-bottom: 30px;
+        }
+        .section h2 {
+            color: #333;
+            border-bottom: 3px solid #4CAF50;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .feature-box {
+            background: #f8f9fa;
+            border-left: 4px solid #4CAF50;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 5px;
+        }
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 15px 0;
+            overflow-x: auto;
+        }
+        .step {
+            background: #e8f5e8;
+            border: 1px solid #4CAF50;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .step-number {
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .warning {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .success {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+        }
+        .icon {
+            font-size: 1.2em;
+            margin-right: 8px;
+        }
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📁 PSD Description Scanner</h1>
+            <p>Missing Description Drop Tool</p>
+        </div>
+        
+        <div class="content">
+            <div class="section">
+                <h2>🎯 What This Tool Does</h2>
+                <p>This tool scans PSD (Photoshop) files in a folder and identifies which files are missing descriptions in their metadata. It then gives you the option to move these files to a "Drop" folder for easy organization.</p>
+                
+                <div class="feature-box">
+                    <h3>✨ Key Features:</h3>
+                    <ul>
+                        <li><span class="icon">🔍</span>Scans all PSD files in a selected folder</li>
+                        <li><span class="icon">📋</span>Checks for XMP metadata descriptions</li>
+                        <li><span class="icon">📁</span>Creates a "Drop" folder for files without descriptions</li>
+                        <li><span class="icon">🔄</span>Moves files automatically (copy + delete)</li>
+                        <li><span class="icon">📊</span>Provides detailed summary reports</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🚀 Quick Start Guide</h2>
+                
+                <div class="step">
+                    <span class="step-number">1</span>
+                    <strong>Install exiftool</strong> (required dependency)
+                    <div class="code-block">
+# macOS (using Homebrew)
+brew install exiftool
+
+# Windows
+# Download from https://exiftool.org/
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">2</span>
+                    <strong>Run the tool</strong>
+                    <div class="code-block">
+python3 Missing-Description-Drop.py
+                    </div>
+                </div>
+
+                <div class="step">
+                    <span class="step-number">3</span>
+                    <strong>Drag and drop a folder</strong> or type the folder path when prompted
+                </div>
+
+                <div class="step">
+                    <span class="step-number">4</span>
+                    <strong>Review results</strong> and choose whether to move files to Drop folder
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📋 How It Works</h2>
+                
+                <div class="feature-box">
+                    <h3>🔍 Scanning Process:</h3>
+                    <ol>
+                        <li>Scans the selected folder for all <span class="highlight">.psd</span> files</li>
+                        <li>Uses <span class="highlight">exiftool</span> to check XMP metadata descriptions</li>
+                        <li>Categorizes files as "Has Description" or "No Description"</li>
+                        <li>Shows real-time progress for each file</li>
+                    </ol>
+                </div>
+
+                <div class="feature-box">
+                    <h3>📁 Drop Folder Process:</h3>
+                    <ol>
+                        <li>Creates a "Drop" folder inside the selected directory</li>
+                        <li>Copies files without descriptions to the Drop folder</li>
+                        <li>Deletes the original files from the main folder</li>
+                        <li>Provides detailed operation summary</li>
+                    </ol>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>⚠️ Requirements</h2>
+                
+                <div class="warning">
+                    <h3>📦 Required Software:</h3>
+                    <ul>
+                        <li><strong>Python 3.6+</strong> - The script runtime</li>
+                        <li><strong>exiftool</strong> - For reading PSD metadata</li>
+                        <li><strong>Folder with PSD files</strong> - Your target directory</li>
+                    </ul>
+                </div>
+
+                <div class="success">
+                    <h3>✅ Supported File Types:</h3>
+                    <ul>
+                        <li>PSD (Photoshop) files</li>
+                        <li>Files with XMP metadata</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>💡 Usage Examples</h2>
+                
+                <div class="code-block">
+# Example 1: Basic usage
+python3 Missing-Description-Drop.py
+# Then drag your folder when prompted
+
+# Example 2: Manual path entry
+python3 Missing-Description-Drop.py
+# Enter: /Users/username/Desktop/PSD_Files
+
+# Example 3: Windows path
+python3 Missing-Description-Drop.py
+# Enter: C:\Users\username\Desktop\PSD_Files
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📊 Sample Output</h2>
+                
+                <div class="code-block">
+============================================================
+           PSD Description Scanner - Terminal Version
+============================================================
+📁 Drag and drop a folder here to get started...
+   Or type the folder path manually
+============================================================
+
+📂 Enter folder path (or drag folder here): /Users/username/Desktop/PSD_Files
+✅ Folder selected: /Users/username/Desktop/PSD_Files
+
+🔍 Scanning folder: /Users/username/Desktop/PSD_Files
+--------------------------------------------------
+📊 Found 5 PSD files
+--------------------------------------------------
+Checking 1/5: design1.psd ✅ Has Description
+Checking 2/5: design2.psd ❌ No Description
+Checking 3/5: design3.psd ✅ Has Description
+Checking 4/5: design4.psd ❌ No Description
+Checking 5/5: design5.psd ✅ Has Description
+
+📊 Scan Results:
+   ✅ Files with description: 3
+   ❌ Files without description: 2
+
+🤔 2 files found without descriptions.
+Do you want to move these files to a 'Drop' folder? (y/n): y
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>🔧 Troubleshooting</h2>
+                
+                <div class="warning">
+                    <h3>❌ Common Issues:</h3>
+                    <ul>
+                        <li><strong>exiftool not found:</strong> Install exiftool first</li>
+                        <li><strong>Permission denied:</strong> Check folder permissions</li>
+                        <li><strong>No PSD files found:</strong> Verify folder contains .psd files</li>
+                        <li><strong>Invalid path:</strong> Make sure the folder path is correct</li>
+                    </ul>
+                </div>
+
+                <div class="success">
+                    <h3>✅ Tips:</h3>
+                    <ul>
+                        <li>You can drag and drop folders directly into the terminal</li>
+                        <li>The tool automatically removes quotes from dragged paths</li>
+                        <li>Use Ctrl+C to exit at any time</li>
+                        <li>Check the Drop folder location after moving files</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="section">
+                <h2>📞 Support</h2>
+                <p>If you encounter any issues or have questions about using this tool, please check the troubleshooting section above or contact the developer.</p>
+                
+                <div class="feature-box">
+                    <h3>🔄 Version Information:</h3>
+                    <ul>
+                        <li><strong>Tool Name:</strong> Missing-Description-Drop.py</li>
+                        <li><strong>Purpose:</strong> PSD Description Scanner</li>
+                        <li><strong>Type:</strong> Terminal-based utility</li>
+                        <li><strong>Dependencies:</strong> Python 3.6+, exiftool</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html> 
